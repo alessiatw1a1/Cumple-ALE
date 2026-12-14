@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Estás invitado a mi cumpleaños!</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 50% 15%, #7135b8, transparent 35%),
+    linear-gradient(160deg, #13052c, #310653 55%, #10051e);
+}
+
+.stage {
+  min-height: 100vh;
+  padding: 28px 16px 45px;
+  position: relative;
+  overflow: hidden;
+}
+
+.light {
+  position: absolute;
+  width: 180px;
+  height: 500px;
+  top: -100px;
+  opacity: .32;
+  filter: blur(25px);
+  transform-origin: top;
+  animation: spotlight 4s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.light.one {
+  left: 5%;
+  background: #ff32c8;
+  transform: rotate(25deg);
+}
+
+.light.two {
+  right: 5%;
+  background: #00eaff;
+  transform: rotate(-25deg);
+  animation-delay: 1s;
+}
+
+.light.three {
+  left: 45%;
+  background: #ffe600;
+  transform: rotate(5deg);
+  animation-delay: 2s;
+}
+
+@keyframes spotlight {
+  from { opacity: .15; }
+  to { opacity: .55; }
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(#fff 1px, transparent 1px),
+    radial-gradient(#ffdb4d 2px, transparent 2px);
+  background-size: 65px 65px, 110px 110px;
+  background-position: 0 0, 30px 20px;
+  opacity: .45;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+  margin: auto;
+}
+
+.tag {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 9px 20px;
+  border: 2px solid #ffe65c;
+  border-radius: 30px;
+  color: #ffe65c;
+  font-weight: 900;
+  letter-spacing: 3px;
+  transform: rotate(-2deg);
+  text-shadow: 0 0 10px #ffb700;
+}
+
+h1 {
+  margin: 20px 0 8px;
+  font-size: clamp(38px, 9vw, 66px);
+  line-height: 1;
+  color: #fff36b;
+  text-shadow:
+    3px 4px 0 #e936a5,
+    0 0 18px #ffb700;
+  animation: titleBounce 2s ease-in-out infinite;
+}
+
+@keyframes titleBounce {
+  50% { transform: translateY(-7px) rotate(1deg); }
+}
+
+.subtitle {
+  font-size: 19px;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 0 0 10px #e936a5;
+}
+
+.stage-sign {
+  display: inline-block;
+  margin: 15px auto 5px;
+  padding: 10px 24px;
+  background: #ff3e9d;
+  border: 3px solid #ffe65c;
+  border-radius: 12px;
+  box-shadow: 0 0 22px #ff3e9d;
+  font-size: 18px;
+  font-weight: 900;
+  transform: rotate(1deg);
+}
+
+/* DUENDES */
+.elf-row {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  gap: 20px;
+  margin: 30px auto 25px;
+  min-height: 190px;
+}
+
+.elf {
+  position: relative;
+  width: 100px;
+  height: 165px;
+  animation: dance .65s ease-in-out infinite alternate;
+}
+
+.elf:nth-child(2) {
+  animation-delay: .3s;
+  transform: scale(1.12);
+}
+
+.elf:nth-child(3) {
+  animation-delay: .15s;
+}
+
+@keyframes dance {
+  from { transform: rotate(-12deg) translateY(0); }
+  to { transform: rotate(12deg) translateY(-18px); }
+}
+
+.head {
+  position: absolute;
+  width: 62px;
+  height: 65px;
+  background: #ffc58c;
+  border: 3px solid #7c3d26;
+  border-radius: 48% 48% 45% 45%;
+  top: 37px;
+  left: 19px;
+  z-index: 2;
+}
+
+.ear {
+  position: absolute;
+  width: 24px;
+  height: 18px;
+  background: #ffc58c;
+  border: 3px solid #7c3d26;
+  top: 60px;
+  border-radius: 50%;
+}
+
+.ear.left { left: 5px; transform: rotate(-25deg); }
+.ear.right { right: 5px; transform: rotate(25deg); }
+
+.hat {
+  position: absolute;
+  z-index: 4;
+  top: 2px;
+  left: 16px;
+  width: 68px;
+  height: 52px;
+  background: #39d66f;
+  border: 3px solid #176d39;
+  border-radius: 80% 10% 0 0;
+  transform: rotate(-12deg);
+}
+
+.hat:after {
+  content: "✦";
+  position: absolute;
+  right: -7px;
+  top: -12px;
+  color: #ffe65c;
+  font-size: 22px;
+}
+
+.eye {
+  position: absolute;
+  top: 24px;
+  width: 7px;
+  height: 9px;
+  background: #24132b;
+  border-radius: 50%;
+}
+
+.eye.left { left: 16px; }
+.eye.right { right: 16px; }
+
+.smile {
+  position: absolute;
+  width: 20px;
+  height: 10px;
+  left: 19px;
+  top: 42px;
+  border-bottom: 3px solid #9c3d43;
+  border-radius: 50%;
+}
+
+.body-elf {
+  position: absolute;
+  width: 65px;
+  height: 65px;
+  top: 96px;
+  left: 17px;
+  background: #e63853;
+  border: 3px solid #792039;
+  border-radius: 18px 18px 8px 8px;
+}
+
+.elf:nth-child(2) .body-elf { background: #3289ed; }
+.elf:nth-child(3) .body-elf { background: #a34be8; }
+
+.arm {
+  position: absolute;
+  width: 15px;
+  height: 48px;
+  background: #ffc58c;
+  border: 3px solid #7c3d26;
+  border-radius: 20px;
+  top: 100px;
+  z-index: 3;
+}
+
+.arm.left {
+  left: 4px;
+  transform: rotate(35deg);
+  animation: arms .5s infinite alternate;
+}
+
+.arm.right {
+  right: 3px;
+  transform: rotate(-35deg);
+  animation: arms .5s infinite alternate-reverse;
+}
+
+@keyframes arms {
+  to { transform: rotate(65deg); }
+}
+
+.leg {
+  position: absolute;
+  top: 150px;
+  width: 14px;
+  height: 18px;
+  background: #ffc58c;
+  border-radius: 10px;
+}
+
+.leg.left { left: 32px; }
+.leg.right { right: 30px; }
+
+.card {
+  margin: 15px auto;
+  padding: 25px 20px;
+  max-width: 490px;
+  background: rgba(255,255,255,.12);
+  border: 3px solid #ffe65c;
+  border-radius: 24px;
+  box-shadow: 0 0 25px rgba(255, 61, 178, .5);
+  backdrop-filter: blur(8px);
+}
+
+.card h2 {
+  margin-top: 0;
+  color: #ffe65c;
+  font-size: 28px;
+}
+
+.details {
+  display: grid;
+  gap: 13px;
+  text-align: left;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.detail {
+  padding: 12px;
+  background: rgba(0,0,0,.22);
+  border-radius: 12px;
+}
+
+button {
+  margin-top: 22px;
+  padding: 17px 28px;
+  border: 3px solid white;
+  border-radius: 40px;
+  background: linear-gradient(90deg, #ff3e9d, #ff8a24);
+  color: white;
+  font-size: 18px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 0 20px #ff3e9d;
+  animation: buttonPulse 1.2s infinite alternate;
+}
+
+@keyframes buttonPulse {
+  to { transform: scale(1.06); }
+}
+
+#message {
+  min-height: 30px;
+  margin-top: 15px;
+  color: #ffe65c;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.confetti {
+  position: absolute;
+  top: -20px;
+  width: 9px;
+  height: 14px;
+  animation: fall linear infinite;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(720deg); }
+}
+
+.footer {
+  margin-top: 20px;
+  font-weight: bold;
+  color: #f7d7ff;
+}
+
+#musicFrame {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  left: -10px;
+  bottom: -10px;
+  opacity: .01;
+  pointer-events: none;
+}
+
+@media (max-width: 400px) {
+  .elf-row { gap: 5px; transform: scale(.9); }
+  .card { padding: 20px 14px; }
+}
+</style>
+</head>
+
+<body>
+<div class="stage">
+  <div class="stars"></div>
+  <div class="light one"></div>
+  <div class="light two"></div>
+  <div class="light three"></div>
+
+  <div class="content">
+    <div class="tag">¡ATENCIÓN, ATENCIÓN!</div>
+
+    <h1>¡ESTÁS INVITADO!</h1>
+    <div class="subtitle">Prepárate para una celebración increíble</div>
+
+    <div class="stage-sign">★ MI CUMPLEAÑOS ★</div>
+
+    <div class="elf-row">
+      <div class="elf">
+        <div class="hat"></div>
+        <div class="ear left"></div><div class="ear right"></div>
+        <div class="head">
+          <div class="eye left"></div><div class="eye right"></div>
+          <div class="smile"></div>
+        </div>
+        <div class="body-elf"></div>
+        <div class="arm left"></div><div class="arm right"></div>
+        <div class="leg left"></div><div class="leg right"></div>
+      </div>
+
+      <div class="elf">
+        <div class="hat"></div>
+        <div class="ear left"></div><div class="ear right"></div>
+        <div class="head">
+          <div class="eye left"></div><div class="eye right"></div>
+          <div class="smile"></div>
+        </div>
+        <div class="body-elf"></div>
+        <div class="arm left"></div><div class="arm right"></div>
+        <div class="leg left"></div><div class="leg right"></div>
+      </div>
+
+      <div class="elf">
+        <div class="hat"></div>
+        <div class="ear left"></div><div class="ear right"></div>
+        <div class="head">
+          <div class="eye left"></div><div class="eye right"></div>
+          <div class="smile"></div>
+        </div>
+        <div class="body-elf"></div>
+        <div class="arm left"></div><div class="arm right"></div>
+        <div class="leg left"></div><div class="leg right"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🎉 ¡Ven a celebrar conmigo! 🎉</h2>
+      <div class="details">
+        <div class="detail">📅 Fecha: 19/12</div>
+        <div class="detail">🕒 Hora: 18hrs</div>
+        <div class="detail">📍 Lugar: donde la mami 😆</div>
+      </div>
+
+      <button onclick="confirmar()">🎊 ¡CONFIRMAR ASISTENCIA! 🎊</button>
+      <div id="message"></div>
+    </div>
+
+    <div class="footer">
+      ¡con regaloo!
+      <br>Los duendes ya están calentando motores 🧝
+    </div>
+  </div>
+</div>
+
+<iframe id="musicFrame"
+  title="Música de la fiesta"
+  allow="autoplay; encrypted-media">
+</iframe>
+
+<script>
+function confirmar() {
+  const frame = document.getElementById("musicFrame");
+
+  frame.src =
+    "https://www.youtube.com/embed/iBvy9us4zF0?autoplay=1&playsinline=1";
+
+  document.getElementById("message").textContent =
+    "🎉 ¡Confirmación recibida! ¡Nos vemos! 🎉";
+}
+
+// Confeti animado
+const colors = ["#ff3e9d", "#ffe65c", "#00eaff", "#8dff65", "#ffffff"];
+
+for (let i = 0; i < 35; i++) {
+  const piece = document.createElement("div");
+  piece.className = "confetti";
+  piece.style.left = Math.random() * 100 + "%";
+  piece.style.background = colors[i % colors.length];
+  piece.style.animationDuration = (4 + Math.random() * 6) + "s";
+  piece.style.animationDelay = (Math.random() * 6) + "s";
+  document.querySelector(".stage").appendChild(piece);
+}
+</script>
+</body>
+</html>
