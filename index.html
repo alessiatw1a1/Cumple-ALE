@@ -447,25 +447,29 @@ button {
 
     <div class="footer">
       ¡con regaloo!
-      <br>FELIZ NAVIDAS, no se confundan con los regalos 🥰
+      <br>FELIZ NAVIDAD, no se confundan con los regalos 🥰
     </div>
   </div>
 </div>
 
 <iframe id="musicFrame"
   title="Música de la fiesta"
-  allow="autoplay; encrypted-media">
+  width="280"
+  height="158"
+  allow="autoplay; encrypted-media"
+  style="display:none">
 </iframe>
 
 <script>
 function confirmar() {
   const frame = document.getElementById("musicFrame");
 
+  frame.style.display = "block";
   frame.src =
     "https://www.youtube.com/embed/iBvy9us4zF0?autoplay=1&playsinline=1";
 
   document.getElementById("message").textContent =
-    "🎉 ¡Confirmación recibida! ¡Nos vemos! 🎉";
+    "🎉 ¡Confirmación recibida! ¡Que comience el show! 🎉";
 }
 
 // Confeti animado
